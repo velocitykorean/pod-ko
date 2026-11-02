@@ -283,10 +283,7 @@ def post_facebook_comment(video_id, access_token, website="https://velocitykorea
     try:
         comment_url = f"https://graph.facebook.com/v21.0/{video_id}/comments"
         pinned_msg = (
-            "🇰🇷 Learn Korean naturally with free interactive guides and vocabulary lessons!\n👉 Visit our website: {website}\n📖 Read our blog lessons: {website}blog/\n🔔 Follow for daily Korean podcast episodes!"
-            f"👉 Visit our website: {website}\n"
-            f"📖 Read our blog lessons: {website}blog/\n"
-            "🔔 Follow for daily Korean podcast episodes!"
+            f"🇰🇷 Learn Korean naturally with free interactive guides and vocabulary lessons!\n👉 Visit our website: {website}\n📖 Read our blog lessons: {website}blog/\n🔔 Follow for daily Korean podcast episodes!"
         )
         r = requests.post(comment_url, data={'access_token': access_token, 'message': pinned_msg}, timeout=30)
         if r.status_code in [200, 201]:
@@ -428,6 +425,36 @@ def main():
     video_info = get_latest_video()
     if not video_info:
         safe_print("[Facebook] Notice: No video found to upload. Skipping.")
+        return 0
+
+    _video_path = Path(video_info["video"])
+    _result_path = Path(video_info["dir"]) / "facebook_upload_result.json"
+    if _result_path.exists():
+        try:
+            _prior = json.loads(_result_path.read_text(encoding="utf-8"))
+            if _prior.get("video_id"):
+                safe_print(f"[Facebook] Already uploaded this video (ID {_prior['video_id']}). Skipping duplicate post.")
+                return 0
+        except Exception:
+            pass
+    _age_h = (time.time() - _video_path.stat().st_mtime) / 3600.0
+    if _age_h > 12:
+        safe_print(f"[Facebook] Latest video is {_age_h:.1f}h old, not from this run. Skipping to avoid a duplicate post.")
+        return 0
+
+    _video_path = Path(video_info["video"])
+    _result_path = Path(video_info["dir"]) / "facebook_upload_result.json"
+    if _result_path.exists():
+        try:
+            _prior = json.loads(_result_path.read_text(encoding="utf-8"))
+            if _prior.get("video_id"):
+                safe_print(f"[Facebook] Already uploaded this video (ID {_prior['video_id']}). Skipping duplicate post.")
+                return 0
+        except Exception:
+            pass
+    _age_h = (time.time() - _video_path.stat().st_mtime) / 3600.0
+    if _age_h > 12:
+        safe_print(f"[Facebook] Latest video is {_age_h:.1f}h old, not from this run. Skipping to avoid a duplicate post.")
         return 0
 
     title, description = parse_video_metadata(video_info)
