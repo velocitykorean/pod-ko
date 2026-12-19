@@ -1,0 +1,31 @@
+{
+ "brand": "VELOCITY KOREAN",
+ "language": "Korean",
+ "native_label": "KOREAN",
+ "level": "A2",
+ "speaking": "malhaneun jung",
+ "listening": "deutneun jung",
+ "host1": "MINA",
+ "host2": "JOON",
+ "site": "velocitykorean.com",
+ "accent": [
+  125,
+  211,
+  252
+ ],
+ "accent2": [
+  59,
+  110,
+  230
+ ],
+ "text_keys": [
+  "korean",
+  "target"
+ ],
+ "translit_key": "romaji",
+ "script_font": "NotoSansKR.ttf",
+ "shape": false,
+ "rtl": false,
+ "spaced": true,
+ "lang_tag": "ko"
+}
